@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduFeedback – Course Feedback Platform</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+    body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
+    .hero { text-align:center; margin-bottom:52px; animation:fadeUp 0.7s ease both; z-index:1; }
+    .logo-pill {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(108,99,255,.12); border:1px solid rgba(108,99,255,.3);
+      border-radius:100px; padding:6px 18px; font-size:.78rem;
+      letter-spacing:.12em; text-transform:uppercase; color:var(--accent1); margin-bottom:20px;
+    }
+    .logo-pill .dot { width:6px;height:6px;border-radius:50%;background:var(--accent1);animation:pulse 2s ease infinite; }
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    h1 { font-family:'Syne',sans-serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:800; line-height:1.1; margin-bottom:12px; }
+    h1 em { color:var(--accent1); font-style:normal; }
+    .tagline { color:var(--muted); font-size:1rem; font-weight:300; }
+
+    .role-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; width:100%; max-width:700px; padding:0 20px; z-index:1; animation:fadeUp .7s .15s ease both; }
+    @media(max-width:560px){ .role-grid{grid-template-columns:1fr;} }
+
+    .role-card {
+      background:var(--card); border:1px solid var(--border); border-radius:22px;
+      padding:40px 30px; text-align:center; text-decoration:none; color:var(--text);
+      position:relative; overflow:hidden;
+      transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .role-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity .3s ease; }
+    .role-card.admin::before  { background:radial-gradient(circle at 50% 0%,rgba(108,99,255,.18),transparent 70%); }
+    .role-card.student::before{ background:radial-gradient(circle at 50% 0%,rgba(255,101,132,.18),transparent 70%); }
+    .role-card:hover { transform:translateY(-7px); }
+    .role-card.admin:hover   { border-color:var(--accent1); box-shadow:0 20px 50px rgba(108,99,255,.22); }
+    .role-card.student:hover { border-color:var(--accent2); box-shadow:0 20px 50px rgba(255,101,132,.22); }
+    .role-card:hover::before { opacity:1; }
+
+    .role-icon { width:66px;height:66px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin:0 auto 20px; }
+    .admin   .role-icon { background:rgba(108,99,255,.15); }
+    .student .role-icon { background:rgba(255,101,132,.15); }
+    .role-card h2 { font-family:'Syne',sans-serif; font-size:1.25rem; font-weight:700; margin-bottom:8px; }
+    .role-card p  { font-size:.86rem; color:var(--muted); line-height:1.6; margin-bottom:26px; }
+    .role-btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:100px; font-size:.85rem; font-weight:600; transition:gap .2s; }
+    .role-card:hover .role-btn { gap:13px; }
+    .admin   .role-btn { background:var(--accent1); color:#fff; }
+    .student .role-btn { background:var(--accent2); color:#fff; }
+
+    footer { margin-top:44px; font-size:.78rem; color:var(--muted); z-index:1; animation:fadeUp .7s .3s ease both; }
+  </style>
+</head>
+<body>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <div class="hero">
+    <div class="logo-pill"><span class="dot"></span> EduFeedback Platform</div>
+    <h1>Course <em>Feedback</em><br/>Made Simple.</h1>
+    <p class="tagline">Select your role to continue</p>
+  </div>
+
+  <div class="role-grid">
+    <a href="admin/login.php" class="role-card admin">
+      <div class="role-icon">🛡️</div>
+      <h2>Administrator</h2>
+      <p>Manage courses, view analytics, and monitor all student feedback in real time.</p>
+      <span class="role-btn">Admin Login →</span>
+    </a>
+
+    <a href="student/login.php" class="role-card student">
+      <div class="role-icon">🎓</div>
+      <h2>Student</h2>
+      <p>Submit course feedback, rate your lecturers, and track your submission history.</p>
+      <span class="role-btn">Student Login →</span>
+    </a>
+  </div>
+
+  <footer>© 2026 Wkejeddy</footer>
+</body>
+</html>
